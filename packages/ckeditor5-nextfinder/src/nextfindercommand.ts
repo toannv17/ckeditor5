@@ -3,6 +3,7 @@
  * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license
  */
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 /* global window */
 
 /**
@@ -10,7 +11,6 @@
  */
 
 import { Command, type Editor } from 'ckeditor5/src/core.js';
-import { CKEditorError } from 'ckeditor5/src/utils.js';
 import type { Notification } from 'ckeditor5/src/ui.js';
 
 /**
@@ -63,7 +63,7 @@ export default class NextFinderCommand extends Command {
 
 		const openFinder = this.editor.config.get( 'nextfinder.openFinder' );
 
-		if ( !openFinder || 'function' !== typeof openFinder ) {
+		if ( !openFinder || typeof openFinder !== 'function' ) {
 			return;
 		}
 

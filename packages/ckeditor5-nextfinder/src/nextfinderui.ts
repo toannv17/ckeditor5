@@ -49,7 +49,7 @@ export default class NextFinderUI extends Plugin {
 
 		if ( editor.plugins.has( 'ImageInsertUI' ) ) {
 			editor.plugins.get( 'ImageInsertUI' ).registerIntegration( {
-				name: 'assetManager',
+				name: 'nextFinderAssetManager',
 				observable: () => editor.commands.get( 'nextfinder' )!,
 				buttonViewCreator: () => this._createImageToolbarButton(),
 				formViewCreator: () => this._createImageDropdownButton(),
