@@ -36,7 +36,7 @@ export interface NextFinderConfig {
 	 */
 	options?: NextFinderOptions;
 
-	call?: (options?: NextFinderOptions) => void;
+	openFinder?: (options?: NextFinderOptions) => void;
 
 	uploadUrl?: string;
 }

@@ -61,9 +61,9 @@ export default class NextFinderCommand extends Command {
 	public override execute(): void {
 		const editor = this.editor;
 
-		const call = this.editor.config.get( 'nextfinder.call' );
+		const openFinder = this.editor.config.get( 'nextfinder.openFinder' );
 
-		if ( !call || 'function' !== typeof call ) {
+		if ( !openFinder || 'function' !== typeof openFinder ) {
 			return;
 		}
 
@@ -124,7 +124,7 @@ export default class NextFinderCommand extends Command {
 			} );
 		};
 
-		call( options );
+		openFinder( options );
 	}
 }
 
