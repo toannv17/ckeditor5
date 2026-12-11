@@ -18,7 +18,7 @@ import MenuBarMenuListItemButtonView from '@ckeditor/ckeditor5-ui/src/menubar/me
 
 import CKFinder from '../src/ckfinder.js';
 import Model from '@ckeditor/ckeditor5-ui/src/model.js';
-import CKFinderUI from '../src/ckfinderui.js';
+import Nextfinderui from '../src/nextfinderui.ts';
 
 describe( 'CKFinderUI', () => {
 	let editorElement, editor, button;
@@ -46,11 +46,11 @@ describe( 'CKFinderUI', () => {
 	} );
 
 	it( 'should have `isOfficialPlugin` static flag set to `true`', () => {
-		expect( CKFinderUI.isOfficialPlugin ).to.be.true;
+		expect( Nextfinderui.isOfficialPlugin ).to.be.true;
 	} );
 
 	it( 'should have `isPremiumPlugin` static flag set to `false`', () => {
-		expect( CKFinderUI.isPremiumPlugin ).to.be.false;
+		expect( Nextfinderui.isPremiumPlugin ).to.be.false;
 	} );
 
 	describe( 'toolbar button', () => {

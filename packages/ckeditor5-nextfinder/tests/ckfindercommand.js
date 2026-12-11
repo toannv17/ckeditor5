@@ -15,7 +15,7 @@ import LinkEditing from '@ckeditor/ckeditor5-link/src/linkediting.js';
 import Notification from '@ckeditor/ckeditor5-ui/src/notification/notification.js';
 import ClipboardPipeline from '@ckeditor/ckeditor5-clipboard/src/clipboardpipeline.js';
 
-import CKFinderCommand from '../src/ckfindercommand.js';
+import Nextfindercommand from '../src/nextfindercommand.ts';
 import { expectToThrowCKEditorError } from '@ckeditor/ckeditor5-utils/tests/_utils/utils.js';
 
 describe( 'CKFinderCommand', () => {
@@ -32,7 +32,7 @@ describe( 'CKFinderCommand', () => {
 				editor = newEditor;
 				model = editor.model;
 
-				command = new CKFinderCommand( editor );
+				command = new Nextfindercommand( editor );
 
 				setModelData( model, '<paragraph>f[o]o</paragraph>' );
 			} );
@@ -273,7 +273,7 @@ describe( 'CKFinderCommand', () => {
 						}
 					};
 
-					command = new CKFinderCommand( editor );
+					command = new Nextfindercommand( editor );
 
 					setModelData( editor.model, '<paragraph>f[o]o</paragraph>' );
 					const spy = sinon.spy( window.CKFinder, 'modal' );

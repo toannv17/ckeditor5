@@ -12,7 +12,7 @@ import Notification from '@ckeditor/ckeditor5-ui/src/notification/notification.j
 import global from '@ckeditor/ckeditor5-utils/src/dom/global.js';
 
 import CKFinder from '../src/ckfinder.js';
-import CKFinderEditing from '../src/ckfinderediting.js';
+import Nextfinderediting from '../src/nextfinderediting.ts';
 import Image from '@ckeditor/ckeditor5-image/src/image.js';
 import Link from '@ckeditor/ckeditor5-link/src/link.js';
 import CKFinderUploadAdapter from '@ckeditor/ckeditor5-adapter-ckfinder/src/uploadadapter.js';
@@ -45,15 +45,15 @@ describe( 'CKFinderEditing', () => {
 	} );
 
 	it( 'should have `isOfficialPlugin` static flag set to `true`', () => {
-		expect( CKFinderEditing.isOfficialPlugin ).to.be.true;
+		expect( Nextfinderediting.isOfficialPlugin ).to.be.true;
 	} );
 
 	it( 'should have `isPremiumPlugin` static flag set to `false`', () => {
-		expect( CKFinderEditing.isPremiumPlugin ).to.be.false;
+		expect( Nextfinderediting.isPremiumPlugin ).to.be.false;
 	} );
 
 	it( 'should be loaded', () => {
-		expect( editor.plugins.get( CKFinderEditing ) ).to.be.instanceOf( CKFinderEditing );
+		expect( editor.plugins.get( Nextfinderediting ) ).to.be.instanceOf( Nextfinderediting );
 	} );
 
 	it( 'should load Notification plugin', () => {

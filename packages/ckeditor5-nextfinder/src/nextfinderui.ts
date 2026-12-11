@@ -4,31 +4,31 @@
  */
 
 /**
- * @module ckfinder/ckfinderui
+ * @module nextfinder/nextfinderui
  */
 
 import { icons, Plugin } from 'ckeditor5/src/core.js';
 import { ButtonView, MenuBarMenuListItemButtonView } from 'ckeditor5/src/ui.js';
 import type { ImageInsertUI } from '@ckeditor/ckeditor5-image';
 
-import type CKFinderCommand from './ckfindercommand.js';
+import type NextFinderCommand from './nextfindercommand.js';
 
 /**
- * Introduces UI components for `CKFinder` plugin.
+ * Introduces UI components for `NextFinder` plugin.
  *
  * The plugin introduces two UI components to the {@link module:ui/componentfactory~ComponentFactory UI component factory}:
  *
- * * the `'ckfinder'` toolbar button,
- * * the `'menuBar:ckfinder'` menu bar component, which is by default added to the `'Insert'` menu.
+ * * the `'nextfinder'` toolbar button,
+ * * the `'menuBar:nextfinder'` menu bar component, which is by default added to the `'Insert'` menu.
  *
  * It also integrates with the `insertImage` toolbar component and `menuBar:insertImage` menu component.
  */
-export default class CKFinderUI extends Plugin {
+export default class NextFinderUI extends Plugin {
 	/**
 	 * @inheritDoc
 	 */
 	public static get pluginName() {
-		return 'CKFinderUI' as const;
+		return 'NextFinderUI' as const;
 	}
 
 	/**
@@ -44,13 +44,13 @@ export default class CKFinderUI extends Plugin {
 	public init(): void {
 		const editor = this.editor;
 
-		editor.ui.componentFactory.add( 'ckfinder', () => this._createFileToolbarButton() );
-		editor.ui.componentFactory.add( 'menuBar:ckfinder', () => this._createFileMenuBarButton() );
+		editor.ui.componentFactory.add( 'nextfinder', () => this._createFileToolbarButton() );
+		editor.ui.componentFactory.add( 'menuBar:nextfinder', () => this._createFileMenuBarButton() );
 
 		if ( editor.plugins.has( 'ImageInsertUI' ) ) {
 			editor.plugins.get( 'ImageInsertUI' ).registerIntegration( {
 				name: 'assetManager',
-				observable: () => editor.commands.get( 'ckfinder' )!,
+				observable: () => editor.commands.get( 'nextfinder' )!,
 				buttonViewCreator: () => this._createImageToolbarButton(),
 				formViewCreator: () => this._createImageDropdownButton(),
 				menuBarButtonViewCreator: isOnly => this._createImageMenuBarButton( isOnly ? 'insertOnly' : 'insertNested' )
@@ -65,12 +65,12 @@ export default class CKFinderUI extends Plugin {
 		const editor = this.editor;
 		const locale = editor.locale;
 		const view = new ButtonClass( locale ) as InstanceType<T>;
-		const command: CKFinderCommand = editor.commands.get( 'ckfinder' )!;
+		const command: NextFinderCommand = editor.commands.get( 'nextfinder' )!;
 
 		view.bind( 'isEnabled' ).to( command );
 
 		view.on( 'execute', () => {
-			editor.execute( 'ckfinder' );
+			editor.execute( 'nextfinder' );
 			editor.editing.view.focus();
 		} );
 

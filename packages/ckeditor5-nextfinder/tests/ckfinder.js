@@ -10,8 +10,8 @@ import Image from '@ckeditor/ckeditor5-image/src/image.js';
 import Link from '@ckeditor/ckeditor5-link/src/link.js';
 
 import CKFinder from '../src/ckfinder.js';
-import CKFinderUI from '../src/ckfinderui.js';
-import CKFinderEditing from '../src/ckfinderediting.js';
+import Nextfinderui from '../src/nextfinderui.ts';
+import Nextfinderediting from '../src/nextfinderediting.ts';
 
 describe( 'CKFinder', () => {
 	let editorElement, editor;
@@ -40,11 +40,11 @@ describe( 'CKFinder', () => {
 	} );
 
 	it( 'should load CKFinderUI plugin', () => {
-		expect( editor.plugins.get( CKFinderUI ) ).to.instanceOf( CKFinderUI );
+		expect( editor.plugins.get( Nextfinderui ) ).to.instanceOf( Nextfinderui );
 	} );
 
 	it( 'should load CKFinderEditing plugin', () => {
-		expect( editor.plugins.get( CKFinderEditing ) ).to.instanceOf( CKFinderEditing );
+		expect( editor.plugins.get( Nextfinderediting ) ).to.instanceOf( Nextfinderediting );
 	} );
 
 	it( 'should require CKFinderUploadAdapter by name', () => {

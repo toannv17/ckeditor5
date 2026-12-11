@@ -4,13 +4,13 @@
  */
 
 /**
- * @module ckfinder
+ * @module nextfinder
  */
 
-export { default as CKFinder } from './ckfinder.js';
-export { default as CKFinderEditing } from './ckfinderediting.js';
-export { default as CKFinderUI } from './ckfinderui.js';
-export type { CKFinderConfig } from './ckfinderconfig.js';
-export type { default as CKFinderCommand } from './ckfindercommand.js';
+export { default as NextFinder } from './nextfinder.js';
+export { default as NextFinderEditing } from './nextfinderediting.js';
+export { default as NextFinderUI } from './nextfinderui.js';
+export type { NextFinderConfig } from './nextfinderconfig.js';
+export type { default as NextFinderCommand } from './nextfindercommand.js';
 
 import './augmentation.js';

@@ -4,29 +4,29 @@
  */
 
 import type {
-	CKFinder,
-	CKFinderCommand,
-	CKFinderConfig,
-	CKFinderEditing
+	NextFinder,
+	NextFinderCommand,
+	NextFinderConfig,
+	NextFinderEditing
 } from './index.js';
 
 declare module '@ckeditor/ckeditor5-core' {
 	interface EditorConfig {
 
 		/**
-		 * The configuration of the {@link module:ckfinder/ckfinder~CKFinder CKFinder feature}.
+		 * The configuration of the {@link module:nextfinder/nextfinder~NextFinder NextFinder feature}.
 		 *
-		 * Read more in {@link module:ckfinder/ckfinderconfig~CKFinderConfig}.
+		 * Read more in {@link module:nextfinder/nextfinderconfig~NextFinderConfig}.
 		 */
-		ckfinder?: CKFinderConfig;
+		nextfinder?: NextFinderConfig;
 	}
 
 	interface PluginsMap {
-		[ CKFinder.pluginName ]: CKFinder;
-		[ CKFinderEditing.pluginName ]: CKFinderEditing;
+		[NextFinder.pluginName]: NextFinder;
+		[NextFinderEditing.pluginName]: NextFinderEditing;
 	}
 
 	interface CommandsMap {
-		ckfinder: CKFinderCommand;
+		nextfinder: NextFinderCommand;
 	}
 }

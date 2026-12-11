@@ -6,7 +6,7 @@
 /* global window */
 
 /**
- * @module ckfinder/ckfindercommand
+ * @module nextfinder/nextfindercommand
  */
 
 import { Command, type Editor } from 'ckeditor5/src/core.js';
@@ -14,11 +14,11 @@ import { CKEditorError } from 'ckeditor5/src/utils.js';
 import type { Notification } from 'ckeditor5/src/ui.js';
 
 /**
- * The CKFinder command. It is used by the {@link module:ckfinder/ckfinderediting~CKFinderEditing CKFinder editing feature}
- * to open the CKFinder file manager to insert an image or a link to a file into the editor content.
+ * The NextFinder command. It is used by the {@link module:nextfinder/nextfinderediting~NextFinderEditing NextFinder editing feature}
+ * to open the NextFinder file manager to insert an image or a link to a file into the editor content.
  *
  * ```ts
- * editor.execute( 'ckfinder' );
+ * editor.execute( 'nextfinder' );
  * ```
  *
  * **Note:** This command uses other features to perform tasks:
@@ -27,14 +27,14 @@ import type { Notification } from 'ckeditor5/src/ui.js';
  * - To insert links to files the {@link module:link/linkcommand~LinkCommand 'link'} command
  * from the {@link module:link/link~Link Link feature}.
  */
-export default class CKFinderCommand extends Command {
+export default class NextFinderCommand extends Command {
 	/**
 	 * @inheritDoc
 	 */
 	constructor( editor: Editor ) {
 		super( editor );
 
-		// The CKFinder command does not affect data by itself.
+		// The NextFinder command does not affect data by itself.
 		this.affectsData = false;
 
 		// Remove default document listener to lower its priority.
@@ -51,7 +51,7 @@ export default class CKFinderCommand extends Command {
 		const imageCommand = this.editor.commands.get( 'insertImage' )!;
 		const linkCommand = this.editor.commands.get( 'link' )!;
 
-		// The CKFinder command is enabled when one of image or link command is enabled.
+		// The NextFinder command is enabled when one of image or link command is enabled.
 		this.isEnabled = imageCommand.isEnabled || linkCommand.isEnabled;
 	}
 
@@ -61,30 +61,20 @@ export default class CKFinderCommand extends Command {
 	public override execute(): void {
 		const editor = this.editor;
 
-		const openerMethod = this.editor.config.get( 'ckfinder.openerMethod' ) || 'modal';
+		const call = this.editor.config.get( 'nextfinder.call' );
 
-		if ( openerMethod != 'popup' && openerMethod != 'modal' ) {
-			/**
-			 * The `ckfinder.openerMethod` must be one of: "popup" or "modal".
-			 *
-			 * @error ckfinder-unknown-openermethod
-			 */
-			throw new CKEditorError( 'ckfinder-unknown-openermethod', editor );
+		if ( !call || 'function' !== typeof call ) {
+			return;
 		}
 
-		const options = this.editor.config.get( 'ckfinder.options' ) || {};
+		const options = this.editor.config.get( 'nextfinder.options' ) || {};
 
 		options.chooseFiles = true;
 
 		// Cache the user-defined onInit method
 		const originalOnInit = options.onInit;
 
-		// Pass the lang code to the CKFinder if not defined by user.
-		if ( !options.language ) {
-			options.language = editor.locale.uiLanguage;
-		}
-
-		// The onInit method allows to extend CKFinder's behavior. It is used to attach event listeners to file choosing related events.
+		// The onInit method allows to extend NextFinder's behavior. It is used to attach event listeners to file choosing related events.
 		options.onInit = finder => {
 			// Call original options.onInit if it was defined by user.
 			if ( originalOnInit ) {
@@ -124,7 +114,7 @@ export default class CKFinderCommand extends Command {
 
 					notification.showWarning( t( 'Could not obtain resized image URL.' ), {
 						title: t( 'Selecting resized image failed' ),
-						namespace: 'ckfinder'
+						namespace: 'nextfinder'
 					} );
 
 					return;
@@ -134,7 +124,7 @@ export default class CKFinderCommand extends Command {
 			} );
 		};
 
-		( window as any ).CKFinder[ openerMethod ]( options );
+		call( options );
 	}
 }
 
@@ -148,7 +138,7 @@ function insertImages( editor: Editor, urls: Array<string> ): void {
 
 		notification.showWarning( t( 'Could not insert image at the current position.' ), {
 			title: t( 'Inserting image failed' ),
-			namespace: 'ckfinder'
+			namespace: 'nextfinder'
 		} );
 
 		return;

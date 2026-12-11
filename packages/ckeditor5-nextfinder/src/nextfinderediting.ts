@@ -4,24 +4,24 @@
  */
 
 /**
- * @module ckfinder/ckfinderediting
+ * @module nextfinder/nextfinderediting
  */
 
 import { Plugin } from 'ckeditor5/src/core.js';
 import { Notification } from 'ckeditor5/src/ui.js';
 import { CKEditorError } from 'ckeditor5/src/utils.js';
 
-import CKFinderCommand from './ckfindercommand.js';
+import NextFinderCommand from './nextfindercommand.js';
 
 /**
- * The CKFinder editing feature. It introduces the {@link module:ckfinder/ckfindercommand~CKFinderCommand CKFinder command}.
+ * The NextFinder editing feature. It introduces the {@link module:nextfinder/nextfindercommand~NextFinderCommand NextFinder command}.
  */
-export default class CKFinderEditing extends Plugin {
+export default class NextFinderEditing extends Plugin {
 	/**
 	 * @inheritDoc
 	 */
 	public static get pluginName() {
-		return 'CKFinderEditing' as const;
+		return 'NextFinderEditing' as const;
 	}
 
 	/**
@@ -46,7 +46,7 @@ export default class CKFinderEditing extends Plugin {
 
 		if ( !editor.plugins.has( 'ImageBlockEditing' ) && !editor.plugins.has( 'ImageInlineEditing' ) ) {
 			/**
-			 * CKFinder requires at least one plugin providing support for images loaded in the editor. Please
+			 * NextFinder requires at least one plugin providing support for images loaded in the editor. Please
 			 * make sure either:
 			 *
 			 * * {@link module:image/image~Image} (which loads both types of images),
@@ -55,11 +55,11 @@ export default class CKFinderEditing extends Plugin {
 			 *
 			 * is loaded in your editor configuration.
 			 *
-			 * @error ckfinder-missing-image-plugin
+			 * @error nextfinder-missing-image-plugin
 			 */
-			throw new CKEditorError( 'ckfinder-missing-image-plugin', editor );
+			throw new CKEditorError( 'nextfinder-missing-image-plugin', editor );
 		}
 
-		editor.commands.add( 'ckfinder', new CKFinderCommand( editor ) );
+		editor.commands.add( 'nextfinder', new NextFinderCommand( editor ) );
 	}
 }
