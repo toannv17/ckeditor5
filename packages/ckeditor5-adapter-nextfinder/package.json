@@ -1,6 +1,6 @@
 {
   "name": "ckeditor5-adapter-nextfinder",
-  "version": "43.3.1",
+  "version": "43.3.1-rc.1",
   "description": "CKFinder adapter for CKEditor 5.",
   "keywords": [
     "ckeditor",

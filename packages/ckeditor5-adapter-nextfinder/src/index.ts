@@ -4,9 +4,9 @@
  */
 
 /**
- * @module adapter-ckfinder
+ * @module adapter-nextfinder
  */
 
-export { default as CKFinderUploadAdapter } from './uploadadapter.js';
+export { default as NextFinderUploadAdapter } from './uploadadapter.js';
 
 import './augmentation.js';

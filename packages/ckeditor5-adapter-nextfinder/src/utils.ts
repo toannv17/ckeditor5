@@ -6,7 +6,7 @@
 /* globals window, document */
 
 /**
- * @module adapter-ckfinder/utils
+ * @module adapter-nextfinder/utils
  */
 
 const TOKEN_COOKIE_NAME = 'ckCsrfToken';
@@ -16,7 +16,7 @@ const tokenCharset = 'abcdefghijklmnopqrstuvwxyz0123456789';
 /**
  * Returns the CSRF token value. The value is a hash stored in `document.cookie`
  * under the `ckCsrfToken` key. The CSRF token can be used to secure the communication
- * between the web browser and the CKFinder server.
+ * between the web browser and the NextFinder server.
  */
 export function getCsrfToken(): string {
 	let token = getCookie( TOKEN_COOKIE_NAME );

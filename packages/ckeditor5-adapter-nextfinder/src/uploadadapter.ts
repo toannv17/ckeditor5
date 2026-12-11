@@ -6,7 +6,7 @@
 /* globals XMLHttpRequest, FormData */
 
 /**
- * @module adapter-ckfinder/uploadadapter
+ * @module adapter-nextfinder/uploadadapter
  */
 
 import { Plugin } from 'ckeditor5/src/core.js';
@@ -21,16 +21,16 @@ import type { LocaleTranslate } from 'ckeditor5/src/utils.js';
 import { getCsrfToken } from './utils.js';
 
 /**
- * A plugin that enables file uploads in CKEditor 5 using the CKFinder server–side connector.
+ * A plugin that enables file uploads in CKEditor 5 using the NextFinder server–side connector.
  *
- * See the {@glink features/file-management/ckfinder "CKFinder file manager integration"} guide to learn how to configure
+ * See the {@glink features/file-management/nextfinder "NextFinder file manager integration"} guide to learn how to configure
  * and use this feature as well as find out more about the full integration with the file manager
- * provided by the {@link module:ckfinder/ckfinder~CKFinder} plugin.
+ * provided by the {@link module:nextfinder/nextfinder~NextFinder} plugin.
  *
  * Check out the {@glink features/images/image-upload/image-upload comprehensive "Image upload overview"} guide to learn
  * about other ways to upload images into CKEditor 5.
  */
-export default class CKFinderUploadAdapter extends Plugin {
+export default class NextFinderUploadAdapter extends Plugin {
 	/**
 	 * @inheritDoc
 	 */
@@ -42,7 +42,7 @@ export default class CKFinderUploadAdapter extends Plugin {
 	 * @inheritDoc
 	 */
 	public static get pluginName() {
-		return 'CKFinderUploadAdapter' as const;
+		return 'NextFinderUploadAdapter' as const;
 	}
 
 	/**
@@ -56,19 +56,19 @@ export default class CKFinderUploadAdapter extends Plugin {
 	 * @inheritDoc
 	 */
 	public init(): void {
-		const url = this.editor.config.get( 'ckfinder.uploadUrl' )! as string;
+		const url = this.editor.config.get( 'nextfinder.uploadUrl' )! as string;
 
 		if ( !url ) {
 			return;
 		}
 
-		// Register CKFinderAdapter
+		// Register NextFinderAdapter
 		this.editor.plugins.get( FileRepository ).createUploadAdapter = loader => new UploadAdapter( loader, url, this.editor.t );
 	}
 }
 
 /**
- * Upload adapter for CKFinder.
+ * Upload adapter for NextFinder.
  */
 class UploadAdapter implements UploadAdapterInterface {
 	/**
